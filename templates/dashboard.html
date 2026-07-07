@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Welcome Banner -->
+
+<div class="card-theme mb-4"
+     style="
+        background:linear-gradient(135deg,#1f2937,#111827);
+        border:1px solid #333;
+        box-shadow:0 0 25px rgba(255,215,0,.15);
+     ">
+
+    <h2>
+        👋 Welcome,
+        <span style="color:#FFD700;">
+            {{ session['user_name'] }}
+        </span>
+    </h2>
+
+    <p style="color:#bfbfbf;font-size:17px;">
+        Manage campaigns, events, influencers and media from one professional dashboard.
+    </p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>🎥 Campaigns</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ total_campaigns }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>🎤 Events</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ total_events }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>🌟 Influencers</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ total_influencers }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>📰 Media</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ total_media }}
+            </h1>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>✉️ Invitations</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ total_invitations }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>✅ Accepted</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ accepted }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>❌ Rejected</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ rejected }}
+            </h1>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="stats-card">
+            <h5>📑 Reports</h5>
+            <h1 style="font-size:42px;color:#FFD700;">
+                {{ total_reports }}
+            </h1>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- Recent Events + Welcome -->
+
+<div class="row">
+
+    <div class="col-md-7">
+
+        <div class="card-theme">
+
+            <h4 class="mb-3">📅 Recent Events</h4>
+
+            <table class="table table-dark table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Event</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for event in recent_events %}
+
+                    <tr>
+                        <td>{{ event[0] }}</td>
+                        <td>{{ event[1] }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-5">
+
+        <div class="card-theme">
+
+            <h4>👋 Welcome</h4>
+
+            <hr>
+
+            <h5>{{ session['user_name'] }}</h5>
+
+            <p>
+                Welcome to the Cinema PR Management System.
+            </p>
+
+            <p>
+                Manage campaigns, events, influencers, media partners,
+                invitations and reports from one dashboard.
+            </p>
+
+            <hr>
+
+            <h5>Today's Status</h5>
+
+            <ul>
+
+                <li>🎥 Campaigns : {{ total_campaigns }}</li>
+
+                <li>🎤 Events : {{ total_events }}</li>
+
+                <li>🌟 Influencers : {{ total_influencers }}</li>
+
+                <li>📰 Media : {{ total_media }}</li>
+
+                <li>📑 Reports : {{ total_reports }}</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- Quick Actions -->
+
+<h3 class="mb-4">⚡ Quick Actions</h3>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <a href="/campaign" class="dashboard-card">
+            <div class="icon">🎥</div>
+            <h5>Create Campaign</h5>
+            <p>Start a new movie promotion campaign.</p>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/event" class="dashboard-card">
+            <div class="icon">🎤</div>
+            <h5>Create Event</h5>
+            <p>Organize press meets and launches.</p>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/invitation" class="dashboard-card">
+            <div class="icon">✉️</div>
+            <h5>Send Invitations</h5>
+            <p>Invite influencers and media partners.</p>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="/ai_assistant" class="dashboard-card">
+            <div class="icon">🤖</div>
+            <h5>AI Assistant</h5>
+            <p>Ask questions about your PR system.</p>
+        </a>
+    </div>
+<hr class="my-5">
+
+<div class="row">
+
+    <!-- System Status -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card-theme">
+
+            <h3 class="mb-4">🖥 System Status</h3>
+
+            <div class="mb-3">
+
+                <label>Campaign Management</label>
+
+                <div class="progress">
+                    <div class="progress-bar bg-success"
+                         style="width:100%">
+                        Active
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Event Management</label>
+
+                <div class="progress">
+                    <div class="progress-bar bg-info"
+                         style="width:100%">
+                        Running
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Invitation System</label>
+
+                <div class="progress">
+                    <div class="progress-bar bg-warning"
+                         style="width:100%">
+                        Operational
+                    </div>
+                </div>
+
+            </div>
+
+            <div>
+
+                <label>AI Assistant</label>
+
+                <div class="progress">
+                    <div class="progress-bar bg-primary"
+                         style="width:100%">
+                        Online
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card-theme">
+
+            <h3 class="mb-4">🔥 Recent Activity</h3>
+
+            <ul class="list-group list-group-flush">
+
+                <li class="list-group-item bg-transparent text-light">
+                    🎥 Campaign created successfully
+                </li>
+
+                <li class="list-group-item bg-transparent text-light">
+                    🎤 Event scheduled
+                </li>
+
+                <li class="list-group-item bg-transparent text-light">
+                    🌟 Influencer assigned
+                </li>
+
+                <li class="list-group-item bg-transparent text-light">
+                    📰 Media assigned
+                </li>
+
+                <li class="list-group-item bg-transparent text-light">
+                    ✉ Invitations generated
+                </li>
+
+                <li class="list-group-item bg-transparent text-light">
+                    📑 Reports received
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+<hr class="my-5">
+
+<div class="card-theme">
+
+    <h3 class="mb-4">
+        🚀 Cinema PR Workflow
+    </h3>
+
+    <div class="row text-center">
+
+        <div class="col">
+            🎥
+            <br>
+            Campaign
+        </div>
+
+        <div class="col">
+            ↓
+        </div>
+
+        <div class="col">
+            🎤
+            <br>
+            Event
+        </div>
+
+        <div class="col">
+            ↓
+        </div>
+
+        <div class="col">
+            🌟
+            <br>
+            Influencer
+        </div>
+
+        <div class="col">
+            ↓
+        </div>
+
+        <div class="col">
+            📰
+            <br>
+            Media
+        </div>
+
+        <div class="col">
+            ↓
+        </div>
+
+        <div class="col">
+            ✉
+            <br>
+            Invitation
+        </div>
+
+        <div class="col">
+            ↓
+        </div>
+
+        <div class="col">
+            📑
+            <br>
+            Report
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

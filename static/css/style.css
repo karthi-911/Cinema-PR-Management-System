@@ -1,0 +1,37 @@
+.sidebar{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100vh;
+    background: #1a1a1a;
+    padding-top: 20px;
+}
+
+.sidebar h2{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a{
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover{
+    background:#2a2a2a;
+    color:gold;
+    border-left:4px solid gold;
+}
+.sidebar .active{
+    background: gold;
+    color: black;
+    border-radius: 8px;
+}
+.main-content{
+    margin-left: 240px;
+    padding: 20px;
+}

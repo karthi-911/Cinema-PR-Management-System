@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2 class="form-title">
+        ✉️ Send Event Invitations
+    </h2>
+
+    <p class="text-center text-secondary mb-4">
+        Select an event to automatically send invitations to all assigned influencers and media partners.
+    </p>
+
+    <form method="POST">
+
+        <!-- Event Selection -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎤 Select Event
+            </label>
+
+            <select
+                class="form-select"
+                name="event_id"
+                required>
+
+                <option value="">
+                    -- Choose Event --
+                </option>
+
+                {% for event in events %}
+
+                <option value="{{ event[0] }}">
+                    {{ event[1] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Information Box -->
+
+        <div class="alert alert-info">
+
+            <h5>📢 What happens after clicking Generate?</h5>
+
+            <ul class="mb-0">
+
+                <li>All assigned influencers receive an invitation.</li>
+
+                <li>All assigned media partners receive an invitation.</li>
+
+                <li>Invitation status will be marked as <b>Sent</b>.</li>
+
+                <li>Recipients can later Accept or Reject the invitation.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <button
+                type="submit"
+                class="btn btn-gold btn-lg">
+
+                ✉️ Generate Invitations
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

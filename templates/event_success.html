@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✅ Event Created Successfully</h1>
+
+<p class="text-secondary">
+    The event has been registered successfully.
+</p>
+
+<div class="card-theme mt-4">
+
+    <h3>🎤 Event Details</h3>
+
+    <p><strong>Event Name:</strong> {{ event_name }}</p>
+
+    <p><strong>Event Type:</strong> {{ event_type }}</p>
+
+    <p><strong>Venue:</strong> {{ venue }}</p>
+
+    <p><strong>Event Date:</strong> {{ event_date }}</p>
+
+    <p><strong>Status:</strong> {{ status }}</p>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="/event" class="btn btn-warning">
+        ➕ Create Another Event
+    </a>
+
+    <a href="/dashboard" class="btn btn-secondary">
+        📊 Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

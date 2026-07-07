@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📰 Media Dashboard</h1>
+
+<h4>Welcome {{ session['user_name'] }}</h4>
+
+<h3>📩 My Invitations</h3>
+
+<table class="table">
+
+```
+<tr>
+    <th>Invitation ID</th>
+    <th>Event ID</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for invitation in invitations %}
+
+<tr>
+    <td>{{ invitation[0] }}</td>
+    <td>{{ invitation[1] }}</td>
+    <td>{{ invitation[2] }}</td>
+
+    <td>
+
+        {% if invitation[2] == 'Sent' %}
+
+        <a href="/accept_media_invitation/{{ invitation[0] }}"
+           class="btn btn-success btn-sm">
+           Accept
+        </a>
+
+        <a href="/reject_media_invitation/{{ invitation[0] }}"
+           class="btn btn-danger btn-sm">
+           Reject
+        </a>
+
+        {% elif invitation[2] == 'Accepted' %}
+
+        <a href="/submit_report/{{ invitation[1] }}"
+           class="btn btn-primary btn-sm">
+           Submit Report
+        </a>
+
+        {% else %}
+
+        Rejected
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+```
+
+</table>
+
+<p>
+You can view invitations, accept events and submit coverage reports.
+</p>
+
+{% endblock %}

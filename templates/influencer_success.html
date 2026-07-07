@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✅ Influencer Added Successfully</h1>
+
+<p class="text-secondary">
+    Influencer information has been saved successfully.
+</p>
+
+<div class="card-theme mt-4">
+
+    <h3 class="mb-3">
+        🌟 Influencer Details
+    </h3>
+
+    <p>
+        <strong>Name:</strong>
+        {{ influencer_name }}
+    </p>
+
+    <p>
+        <strong>Platform:</strong>
+        {{ platform }}
+    </p>
+
+    <p>
+        <strong>Followers:</strong>
+        {{ followers }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ category }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ email }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ status }}
+    </p>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="/influencer" class="btn btn-warning">
+        ➕ Add Another Influencer
+    </a>
+
+    <a href="/dashboard" class="btn btn-secondary">
+        📊 Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

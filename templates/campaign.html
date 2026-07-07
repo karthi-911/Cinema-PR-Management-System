@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2 class="form-title">
+        🎥 Create New Campaign
+    </h2>
+
+    <p class="text-center text-secondary mb-4">
+        Create and manage movie promotion campaigns professionally.
+    </p>
+
+    <form method="POST">
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎬 Movie Name
+            </label>
+
+            <input
+                type="text"
+                name="movie_name"
+                class="form-control"
+                placeholder="Enter movie name"
+                required>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🏢 Production House
+            </label>
+
+            <input
+                type="text"
+                name="production_house"
+                class="form-control"
+                placeholder="Enter production house"
+                required>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎭 Genre
+            </label>
+
+            <input
+                type="text"
+                name="genre"
+                class="form-control"
+                placeholder="Action / Drama / Comedy"
+                required>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📅 Release Date
+            </label>
+
+            <input
+                type="date"
+                name="release_date"
+                class="form-control"
+                required>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                💰 Budget (₹)
+            </label>
+
+            <input
+                type="number"
+                name="budget"
+                class="form-control"
+                placeholder="Enter campaign budget"
+                required>
+
+        </div>
+
+        <div class="text-center">
+
+            <button
+                type="submit"
+                class="btn btn-gold">
+
+                🚀 Create Campaign
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

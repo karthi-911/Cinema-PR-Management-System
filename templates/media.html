@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2 class="form-title">
+        📰 Add Media Partner
+    </h2>
+
+    <p class="text-center text-secondary mb-4">
+        Register newspapers, TV channels and digital media partners for campaign promotions.
+    </p>
+
+    <form method="POST">
+
+        <!-- Media Name -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🏢 Media Partner Name
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                name="media_name"
+                placeholder="Enter media partner name"
+                required>
+
+        </div>
+
+        <!-- Media Type -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📰 Media Type
+            </label>
+
+            <select
+                class="form-select"
+                name="media_type"
+                required>
+
+                <option value="">-- Select Media Type --</option>
+                <option>Newspaper</option>
+                <option>Television</option>
+                <option>Radio</option>
+                <option>Online News Portal</option>
+                <option>Magazine</option>
+                <option>YouTube Channel</option>
+
+            </select>
+
+        </div>
+
+        <!-- Contact Person -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                👤 Contact Person
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                name="contact_person"
+                placeholder="Enter contact person name"
+                required>
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📧 Contact Email
+            </label>
+
+            <input
+                type="email"
+                class="form-control"
+                name="email"
+                placeholder="example@email.com"
+                required>
+
+        </div>
+
+        <!-- Status -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📌 Status
+            </label>
+
+            <select
+                class="form-select"
+                name="status">
+
+                <option>Available</option>
+                <option>Invited</option>
+                <option>Confirmed</option>
+
+            </select>
+
+        </div>
+
+        <div class="text-center">
+
+            <button
+                type="submit"
+                class="btn btn-gold">
+
+                📰 Add Media Partner
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✅ Campaign Created Successfully</h1>
+
+<p class="text-secondary">
+    The movie campaign has been registered in the system.
+</p>
+
+<div class="card-theme mt-4">
+
+    <h3 class="mb-3">🎥 Campaign Details</h3>
+
+    <p><strong>Movie Name:</strong> {{ movie_name }}</p>
+
+    <p><strong>Production House:</strong> {{ production_house }}</p>
+
+    <p><strong>Genre:</strong> {{ genre }}</p>
+
+    <p><strong>Release Date:</strong> {{ release_date }}</p>
+
+    <p><strong>Budget:</strong> ₹{{ budget }}</p>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="/campaign" class="btn btn-warning">
+        ➕ Create Another Campaign
+    </a>
+
+    <a href="/dashboard" class="btn btn-secondary">
+        📊 Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2 class="form-title">
+        🎤 Create New Event
+    </h2>
+
+    <p class="text-center text-secondary mb-4">
+        Plan and manage promotional events for movie campaigns.
+    </p>
+
+    <form method="POST">
+
+        <!-- Campaign -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎬 Select Campaign
+            </label>
+
+            <select
+                class="form-select"
+                name="campaign_id"
+                required>
+
+                <option value="">-- Select Campaign --</option>
+
+                {% for campaign in campaigns %}
+
+                <option value="{{ campaign[0] }}">
+                    {{ campaign[1] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <!-- Event Name -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎤 Event Name
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                name="event_name"
+                placeholder="Enter event name"
+                required>
+
+        </div>
+
+        <!-- Event Type -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎭 Event Type
+            </label>
+
+            <select
+                class="form-select"
+                name="event_type">
+
+                <option>Trailer Launch</option>
+                <option>Audio Launch</option>
+                <option>Press Meet</option>
+                <option>Success Meet</option>
+                <option>Promotional Tour</option>
+                <option>Celebrity Interview</option>
+
+            </select>
+
+        </div>
+
+        <!-- Venue -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📍 Venue
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                name="venue"
+                placeholder="Enter venue"
+                required>
+
+        </div>
+
+        <!-- Event Date -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📅 Event Date
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                name="event_date"
+                required>
+
+        </div>
+
+        <!-- Status -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📌 Status
+            </label>
+
+            <select
+                class="form-select"
+                name="status">
+
+                <option>Planned</option>
+                <option>Confirmed</option>
+                <option>Completed</option>
+
+            </select>
+
+        </div>
+
+        <div class="text-center">
+
+            <button
+                type="submit"
+                class="btn btn-gold">
+
+                🎤 Create Event
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

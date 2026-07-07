@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h1>📋 Activity Log</h1>
+
+    <p class="text-secondary">
+        Monitor all important activities performed in the Cinema PR Management System.
+    </p>
+
+</div>
+
+<div class="card-theme">
+
+    <table class="table table-dark table-hover align-middle">
+
+        <thead>
+
+            <tr>
+
+                <th>User</th>
+                <th>Role</th>
+                <th>Activity</th>
+                <th>Date & Time</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if logs %}
+
+            {% for log in logs %}
+
+            <tr>
+
+                <td>{{ log[0] }}</td>
+
+                <td>
+
+                    {% if log[1] == "admin" %}
+                        <span class="badge bg-danger">Admin</span>
+
+                    {% elif log[1] == "influencer" %}
+                        <span class="badge bg-success">Influencer</span>
+
+                    {% elif log[1] == "media" %}
+                        <span class="badge bg-primary">Media</span>
+
+                    {% else %}
+                        {{ log[1] }}
+                    {% endif %}
+
+                </td>
+
+                <td>{{ log[2] }}</td>
+
+                <td>{{ log[3] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="4" class="text-center text-warning">
+
+                    No activities found.
+
+                </td>
+
+            </tr>
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

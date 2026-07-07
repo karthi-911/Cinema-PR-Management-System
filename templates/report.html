@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mb-4">
+
+
+<h1>📑 Coverage Report Management</h1>
+
+<p class="text-secondary">
+    Collect reports from influencers and media partners after events.
+</p>
+
+
+</div>
+
+<div class="row mb-4">
+
+
+<div class="col-md-4">
+    <div class="stats-card">
+        <h5>📑 Reports Received</h5>
+        <h2>18</h2>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="stats-card">
+        <h5>🎥 YouTube Links</h5>
+        <h2>12</h2>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="stats-card">
+        <h5>📰 Media Articles</h5>
+        <h2>6</h2>
+    </div>
+</div>
+
+
+</div>
+
+<div class="card-theme">
+
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label>Select Event</label>
+
+        <select class="form-control"
+                name="event_id"
+                required>
+
+            {% for event in events %}
+
+            <option value="{{ event[0] }}">
+                {{ event[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+        <label>Contributor Name</label>
+        <input type="text"
+               class="form-control"
+               name="contributor_name"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Contributor Type</label>
+
+        <select class="form-control"
+                name="contributor_type">
+
+            <option>Influencer</option>
+            <option>Media Partner</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+        <label>Coverage Report</label>
+
+        <textarea class="form-control"
+                  rows="4"
+                  name="report_text"
+                  required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Coverage Link</label>
+
+        <input type="url"
+               class="form-control"
+               name="coverage_link"
+               placeholder="https://"
+               required>
+    </div>
+
+    <button type="submit"
+            class="btn btn-warning">
+
+        📑 Submit Report
+
+    </button>
+
+</form>
+
+
+</div>
+
+{% endblock %}

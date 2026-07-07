@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✉️ Sent Invitations</h1>
+
+<div class="card-theme">
+
+<table class="table table-dark table-hover">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Recipient</th>
+            <th>Type</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for invitation in invitations %}
+
+        <tr>
+
+            <td>{{ invitation[0] }}</td>
+            <td>{{ invitation[1] }}</td>
+            <td>{{ invitation[2] }}</td>
+            <td>{{ invitation[3] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

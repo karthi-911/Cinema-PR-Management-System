@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📰 Assign Media Partner</h1>
+
+<div class="card-theme">
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label>Select Event</label>
+
+        <select class="form-control" name="event_id">
+
+            {% for event in events %}
+
+            <option value="{{ event[0] }}">
+                {{ event[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Select Media Partner</label>
+
+        <select class="form-control" name="media_id">
+
+            {% for media in media_list %}
+
+            <option value="{{ media[0] }}">
+                {{ media[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <button class="btn btn-warning">
+        Assign Media
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

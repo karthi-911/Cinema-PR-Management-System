@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        <h2>🤖 AI Campaign Summary</h2>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5 class="mb-3">AI Generated Report Analysis</h5>
+
+        <pre style="white-space: pre-wrap; font-size:16px;">
+
+
+{{ summary }} </pre>
+
+
+        <hr>
+
+        <h4>📝 AI Generated Insights</h4>
+
+        <ul>
+
+            <li>✅ Campaign visibility is increasing.</li>
+
+            <li>📈 Influencer engagement is improving.</li>
+
+            <li>📰 Media coverage has been successfully recorded.</li>
+
+            <li>🎯 Continue inviting more influencers for greater campaign reach.</li>
+
+            <li>⭐ Overall campaign performance appears positive based on submitted reports.</li>
+
+        </ul>
+
+        <a href="/view_reports"
+           class="btn btn-primary">
+
+            ← Back to Reports
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</div>
+<hr>
+
+<h4>📝 AI Generated Insights</h4>
+
+<ul>
+
+    <li>✅ Campaign visibility is increasing.</li>
+
+    <li>📈 Influencer engagement is improving.</li>
+
+    <li>📰 Media coverage has been successfully recorded.</li>
+
+    <li>🎯 Continue inviting more influencers for greater reach.</li>
+
+</ul>
+
+<a href="/view_reports"
+   class="btn btn-primary">
+
+    ← Back to Reports
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+

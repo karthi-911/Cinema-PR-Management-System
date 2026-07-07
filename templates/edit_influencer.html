@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✏️ Edit Influencer</h1>
+
+<div class="card-theme">
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Influencer Name</label>
+        <input type="text"
+               class="form-control"
+               name="influencer_name"
+               value="{{ influencer[1] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Platform</label>
+        <input type="text"
+               class="form-control"
+               name="platform"
+               value="{{ influencer[2] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Followers</label>
+        <input type="number"
+               class="form-control"
+               name="followers"
+               value="{{ influencer[3] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email"
+               class="form-control"
+               name="email"
+               value="{{ influencer[4] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <input type="text"
+               class="form-control"
+               name="status"
+               value="{{ influencer[5] }}">
+    </div>
+
+    <button class="btn btn-success">
+        Update Influencer
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🤖 AI PR Assistant</h1>
+
+<p class="text-secondary">
+Ask questions about your Cinema PR Management System.
+</p>
+
+<div class="card-theme mt-4">
+
+<form method="POST">
+
+
+<div class="mb-3">
+
+    <label>Your Question</label>
+
+    <input
+        type="text"
+        class="form-control"
+        name="question"
+        placeholder="Example: How many campaigns are there?"
+        required>
+
+</div>
+
+<button
+    class="btn btn-success">
+
+    🤖 Ask AI
+
+</button>
+git --version
+
+</form>
+
+{% if answer %}
+
+<hr>
+
+<h4>🤖 AI Response</h4>
+
+<div class="alert alert-success">
+
+{{ answer }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

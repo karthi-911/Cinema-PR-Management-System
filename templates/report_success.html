@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✅ Coverage Report Submitted Successfully</h1>
+
+<p class="text-secondary">
+    The coverage report has been recorded successfully.
+</p>
+
+<div class="card-theme mt-4">
+
+    <h3 class="mb-3">
+        📑 Report Details
+    </h3>
+
+    <p>
+        <strong>Event Name:</strong>
+        {{ event_name }}
+    </p>
+
+    <p>
+        <strong>Contributor:</strong>
+        {{ contributor_name }}
+    </p>
+
+    <p>
+        <strong>Type:</strong>
+        {{ contributor_type }}
+    </p>
+
+    <p>
+        <strong>Report:</strong>
+        {{ report_text }}
+    </p>
+
+    <p>
+        <strong>Coverage Link:</strong>
+        <a href="{{ coverage_link }}"
+           target="_blank">
+            View Coverage
+        </a>
+    </p>
+
+    <p>
+        <strong>Submission Date:</strong>
+        {{ submission_date }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ status }}
+    </p>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="/report"
+       class="btn btn-warning">
+
+        ➕ Submit Another Report
+
+    </a>
+
+    <a href="/dashboard"
+       class="btn btn-secondary">
+
+        📊 Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

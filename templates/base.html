@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cinema PR Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        body{
+    background:#111827;
+    color:white;
+    margin:0;
+    font-family:'Poppins',sans-serif;
+}
+
+        .sidebar{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:270px;
+
+    height:100vh;
+
+    background:linear-gradient(180deg,#161616,#202020);
+
+    overflow-y:auto;
+
+    box-shadow:6px 0 25px rgba(0,0,0,.45);
+
+}
+ 
+
+.logo{
+
+    text-align:center;
+
+    padding:25px;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#FFD700;
+
+    border-bottom:1px solid #333;
+
+}
+
+.logo small{
+
+    display:block;
+
+    font-size:13px;
+
+    color:#bbbbbb;
+
+    margin-top:8px;
+
+}
+
+       .sidebar a{
+    display:block;
+    padding:14px 25px;
+    color:#ddd;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+    border-left:4px solid transparent;
+}
+
+        .sidebar a:hover{
+    background:#27272a;
+    color:#FFD700;
+    border-left:4px solid #FFD700;
+    padding-left:32px;
+}
+
+        .main-content{
+    margin-left:260px;
+    padding:35px;
+}
+
+        .card-theme{
+            background:#1f1f1f;
+            border-radius:15px;
+            padding:20px;
+        }
+.stats-card{
+
+    background:linear-gradient(135deg,#1f2937,#111827);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    border:1px solid #333;
+
+    transition:.35s;
+
+}
+
+.stats-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 0 25px rgba(255,215,0,.30);
+
+    border-color:#FFD700;
+
+}
+
+.stats-card h5{
+
+    color:#FFD700;
+
+    margin-bottom:18px;
+
+}
+
+.stats-card h1{
+
+    font-size:46px;
+
+    font-weight:bold;
+
+}
+        .form-card{
+    background:#1f2937;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+.form-title{
+    color:#FFD700;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.form-label{
+    color:#FFD700;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.form-control,
+.form-select{
+
+    background:#111827;
+    border:1px solid #444;
+
+    color:white;
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    background:#111827;
+
+    color:white;
+
+    border-color:#FFD700;
+
+    box-shadow:0 0 10px rgba(255,215,0,.4);
+
+}
+
+.btn-gold{
+
+    background:#FFD700;
+
+    color:black;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:12px 30px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.btn-gold:hover{
+
+    background:#f5c400;
+
+    transform:scale(1.05);
+
+}
+
+
+.sidebar-heading{
+
+    color:#FFD700;
+
+    font-size:12px;
+
+    padding:12px 22px 5px;
+
+    letter-spacing:1px;
+
+    font-weight:bold;
+
+}
+
+.sidebar a{
+
+    display:block;
+
+    color:#dddddd;
+
+    text-decoration:none;
+
+    padding:12px 20px;
+
+    margin:5px 10px;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+    background:#2f2f2f;
+
+    color:#FFD700;
+
+    transform:translateX(8px);
+
+    box-shadow:0 0 15px rgba(255,215,0,.18);
+
+}
+.sidebar hr{
+
+    border-color:#333;
+
+    margin:15px;
+
+}
+.dashboard-card{
+
+    display:block;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:linear-gradient(145deg,#1f2937,#111827);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    transition:.35s;
+
+    text-align:center;
+
+    height:100%;
+
+    border:1px solid #30363d;
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.dashboard-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:120%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,215,0,.18),
+        transparent
+    );
+
+    transition:.8s;
+
+}
+
+.dashboard-card:hover::before{
+
+    left:120%;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#FFD700;
+
+    box-shadow:0 0 30px rgba(255,215,0,.35);
+
+    color:white;
+
+}
+
+.dashboard-card .icon{
+
+    font-size:65px;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover .icon{
+
+    transform:scale(1.15);
+
+}
+
+.dashboard-card h5{
+
+    color:#FFD700;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.dashboard-card p{
+
+    color:#c7c7c7;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 0 25px rgba(255,215,0,.45);
+
+    color:white;
+
+    border:1px solid gold;
+
+}
+
+.dashboard-card .icon{
+
+    font-size:55px;
+
+    margin-bottom:15px;
+
+}
+
+.dashboard-card h5{
+
+    color:#FFD700;
+
+    font-weight:bold;
+
+}
+
+.dashboard-card p{
+
+    color:#bbbbbb;
+
+    font-size:14px;
+
+}
+/* ===========================
+   Premium Top Navigation
+=========================== */
+
+.navbar{
+
+    border-radius:18px;
+
+    transition:.3s;
+
+}
+
+.navbar:hover{
+
+    box-shadow:0 0 20px rgba(255,215,0,.15);
+
+}
+
+.main-content{
+
+    margin-left:260px;
+
+    padding:35px;
+
+    min-height:100vh;
+
+}
+
+.logo{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+    🎬 Cinema PR
+
+    <small>
+        Management System
+    </small>
+
+</div>
+
+<div class="text-center mt-4 mb-3">
+
+    <img
+    src="https://ui-avatars.com/api/?name={{ session['user_name'] }}&background=FFD700&color=000000&size=90"
+    class="rounded-circle mb-2">
+
+    <h6 class="text-white mb-1">
+
+        {{ session['user_name'] }}
+
+    </h6>
+
+    <small class="text-warning">
+
+        {{ session['role'].capitalize() }}
+
+    </small>
+
+</div>
+
+    {% if session['role'] == 'admin' %}
+
+    <p class="sidebar-heading">🏠 DASHBOARD</p>
+    <a href="/dashboard">📊 Dashboard</a>
+
+    <hr>
+
+    <p class="sidebar-heading">🎬 CAMPAIGNS</p>
+    <a href="/campaign">➕ Create Campaign</a>
+    <a href="/view_campaigns">📋 View Campaigns</a>
+
+    <hr>
+
+    <p class="sidebar-heading">🎤 EVENTS</p>
+    <a href="/event">➕ Create Event</a>
+    <a href="/view_events">📋 View Events</a>
+
+    <hr>
+
+    <p class="sidebar-heading">🌟 INFLUENCERS</p>
+    <a href="/influencer">➕ Add Influencer</a>
+    <a href="/assign_influencer">🔗 Assign Influencer</a>
+    <a href="/view_influencers">📋 View Influencers</a>
+    <a href="/view_assigned_influencers">✅ Assigned Influencers</a>
+
+    <hr>
+
+    <p class="sidebar-heading">📰 MEDIA</p>
+    <a href="/media">➕ Add Media</a>
+    <a href="/assign_media">🔗 Assign Media</a>
+    <a href="/view_media">📋 View Media</a>
+    <a href="/view_assigned_media">✅ Assigned Media</a>
+
+    <hr>
+
+    <p class="sidebar-heading">✉ INVITATIONS</p>
+    <a href="/invitation">📨 Send Invitations</a>
+    <a href="/view_invitations">📋 View Invitations</a>
+
+    <hr>
+
+    <p class="sidebar-heading">📑 REPORTS</p>
+    <a href="/view_reports">📄 View Reports</a>
+
+    <hr>
+
+    <p class="sidebar-heading">📈 ANALYTICS</p>
+    <a href="/analytics">📊 Analytics Dashboard</a>
+
+    <hr>
+
+    <p class="sidebar-heading">🤖 AI TOOLS</p>
+    <a href="/ai_assistant">💬 AI Assistant</a>
+    <a href="/marketing_strategy">🚀 AI Strategy</a>
+
+    <hr>
+
+    <p class="sidebar-heading">⚙ SYSTEM</p>
+    <a href="/add_user">👤 Add User</a>
+    <a href="/logout">🚪 Logout</a>
+    <a href="/activity_log">
+    📋 Activity Log
+</a>
+
+    {% elif session['role'] == 'influencer' %}
+
+    <p class="sidebar-heading">🌟 INFLUENCER</p>
+
+    <a href="/influencer_dashboard">🏠 Dashboard</a>
+    <a href="/my_invitations">✉ My Invitations</a>
+    <a href="/logout">🚪 Logout</a>
+
+    {% elif session['role'] == 'media' %}
+
+    <p class="sidebar-heading">📰 MEDIA</p>
+
+    <a href="/media_dashboard">🏠 Dashboard</a>
+    <a href="/my_invitations">✉ My Invitations</a>
+    <a href="/logout">🚪 Logout</a>
+    {% endif %}
+
+</div>
+
+<div class="main-content">
+
+    <!-- Top Navigation -->
+
+    <nav class="navbar navbar-dark rounded mb-4 px-4 py-3"
+         style="
+            background:#1f2937;
+            border:1px solid #333;
+            box-shadow:0 5px 15px rgba(0,0,0,.35);
+         ">
+
+        <div>
+
+            <h4 class="mb-0 text-warning fw-bold">
+                🎬 Cinema PR Management System
+            </h4>
+
+            <small class="text-secondary">
+                Professional Movie Promotion Platform
+            </small>
+
+        </div>
+
+        <div class="text-end">
+
+            <div class="fw-bold text-white">
+
+                👤 {{ session['user_name'] }}
+
+            </div>
+
+            <small class="text-warning">
+
+                {{ session['role'].capitalize() }}
+
+            </small>
+
+        </div>
+
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+
+</html>

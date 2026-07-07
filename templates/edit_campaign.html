@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✏️ Edit Campaign</h1>
+
+<div class="card-theme mt-4">
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Movie Name</label>
+        <input type="text"
+               class="form-control"
+               name="movie_name"
+               value="{{ campaign[1] }}"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Production House</label>
+        <input type="text"
+               class="form-control"
+               name="production_house"
+               value="{{ campaign[2] }}"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Genre</label>
+        <input type="text"
+               class="form-control"
+               name="genre"
+               value="{{ campaign[3] }}"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Release Date</label>
+        <input type="date"
+               class="form-control"
+               name="release_date"
+               value="{{ campaign[4] }}"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Budget</label>
+        <input type="number"
+               class="form-control"
+               name="budget"
+               value="{{ campaign[5] }}"
+               required>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Update Campaign
+
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

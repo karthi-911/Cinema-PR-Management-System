@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2 class="form-title">
+        🌟 Add New Influencer
+    </h2>
+
+    <p class="text-center text-secondary mb-4">
+        Register and manage influencers for movie promotion campaigns.
+    </p>
+
+    <form method="POST">
+
+        <!-- Influencer Name -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                👤 Influencer Name
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                name="influencer_name"
+                placeholder="Enter influencer name"
+                required>
+
+        </div>
+
+        <!-- Platform -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📱 Social Media Platform
+            </label>
+
+            <select
+                class="form-select"
+                name="platform"
+                required>
+
+                <option value="">-- Select Platform --</option>
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>X (Twitter)</option>
+                <option>Facebook</option>
+                <option>LinkedIn</option>
+                <option>Threads</option>
+
+            </select>
+
+        </div>
+
+        <!-- Followers -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                👥 Followers Count
+            </label>
+
+            <input
+                type="number"
+                class="form-control"
+                name="followers"
+                placeholder="Enter followers count"
+                required>
+
+        </div>
+
+        <!-- Category -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                🎭 Category
+            </label>
+
+            <select
+                class="form-select"
+                name="category"
+                required>
+
+                <option value="">-- Select Category --</option>
+                <option>Movie Reviewer</option>
+                <option>Entertainment</option>
+                <option>Lifestyle</option>
+                <option>Comedy</option>
+                <option>Tech</option>
+                <option>Travel</option>
+                <option>Fashion</option>
+
+            </select>
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📧 Contact Email
+            </label>
+
+            <input
+                type="email"
+                class="form-control"
+                name="email"
+                placeholder="example@email.com"
+                required>
+
+        </div>
+
+        <!-- Status -->
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                📌 Status
+            </label>
+
+            <select
+                class="form-select"
+                name="status">
+
+                <option>Available</option>
+                <option>Invited</option>
+                <option>Confirmed</option>
+
+            </select>
+
+        </div>
+
+        <div class="text-center">
+
+            <button
+                type="submit"
+                class="btn btn-gold">
+
+                🌟 Add Influencer
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

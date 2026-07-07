@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>✏️ Edit Media Partner</h1>
+
+<div class="card-theme">
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Media Name</label>
+        <input type="text"
+               class="form-control"
+               name="media_name"
+               value="{{ media[1] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Media Type</label>
+        <input type="text"
+               class="form-control"
+               name="media_type"
+               value="{{ media[2] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email"
+               class="form-control"
+               name="email"
+               value="{{ media[4] }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <input type="text"
+               class="form-control"
+               name="status"
+               value="{{ media[5] }}">
+    </div>
+
+    <button class="btn btn-success">
+        Update Media
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>🌟 Assign Influencer to Event</h1>
+
+<div class="card-theme mt-4">
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Select Event</label>
+
+            <select class="form-control"
+                    name="event_id"
+                    required>
+
+                {% for event in events %}
+
+                <option value="{{ event[0] }}">
+                    {{ event[1] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+            <label>Select Influencer</label>
+
+            <select class="form-control"
+                    name="influencer_id"
+                    required>
+
+                {% for influencer in influencers %}
+
+                <option value="{{ influencer[0] }}">
+                    {{ influencer[1] }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-warning">
+            🌟 Assign Influencer
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
